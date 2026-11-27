@@ -1,0 +1,23 @@
+
+services:
+    advocate-proj-645a3:
+      container_name: advocate-proj-645a3
+      image: he/advocate_proj-645a3:base
+      build:
+        args:
+          - "PROJ_NAME=advocate_proj"
+          - "PROJ_REPO_NAME=advocate-proj"
+          - "DOCKER_PATH=./advocate-proj/.ac_advocate_proj/docker"
+        context: ../..
+        dockerfile: ./advocate-proj/.ac_advocate_proj/Dockerfile
+        target: base
+      command: create_project
+      volumes:
+        - ../..:/web_root
+      env_file:
+        - ./docker/env_file.env
+      ports:
+        - 8002:8000
+        - 5678:5678
+      stdin_open: true
+      tty: true

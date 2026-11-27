@@ -1,0 +1,22 @@
+*.pyc
+*.log
+node_modules
+coverage/
+advocate_proj/logs
+advocate_proj/export_deliverables
+advocate_proj/cantaloupe/*
+advocate_proj/staticfiles
+advocate_proj/media/packages
+advocate_proj/media/build/
+advocate_proj/uploadedfiles/*
+advocate_proj/settings_local.py
+webpack-stats.json
+.vscode/
+*.egg-info
+.DS_STORE
+CACHE
+frontend_configuration
+
+# Packaging
+build/
+dist/

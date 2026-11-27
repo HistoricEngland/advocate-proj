@@ -1,0 +1,70 @@
+
+services:
+    advocate-proj-645a3:
+      container_name: advocate-proj-645a3
+      image: he/advocate_proj-645a3:dev_build
+      build:
+        args:
+          - "PROJ_NAME=advocate_proj"
+          - "PROJ_REPO_NAME=advocate-proj"
+          - "DOCKER_PATH=./advocate-proj/.ac_advocate_proj/docker"
+        context: ../..
+        dockerfile: ./advocate-proj/.ac_advocate_proj/Dockerfile
+        target: dev
+      command: run_arches
+      volumes:
+        - ../../arches:/web_root/arches
+        - ../../advocate-proj:/web_root/advocate_proj
+        - ./docker:/web_root/docker
+        - ../../advocate-proj-package:/web_root/advocate_proj_package
+        - ../../advocate-proj-data:/web_root/advocate_proj_data
+      env_file:
+        - ./docker/env_file.env
+      ports:
+        - 8002:8000
+        - 5678:5678
+      stdin_open: true
+      tty: true
+    
+    advocate-proj-645a3-livereload:
+      profiles:
+        - livereload
+      container_name: advocate-proj-645a3-livereload
+      image: he/advocate_proj-645a3:dev_build
+      command: run_livereload
+      volumes:
+        - ../../arches:/web_root/arches
+        - ../../advocate-proj:/web_root/advocate_proj
+      env_file:
+        - ./docker/env_file.env
+      ports:
+        - 35729:35729      
+      depends_on:
+          - advocate-proj-645a3
+      stdin_open: true
+      tty: true
+    
+    advocate-proj-645a3-webpack:
+      container_name: advocate-proj-645a3-webpack
+      image: he/advocate_proj-645a3:dev_build
+      command: run_webpack
+      volumes:
+        - ../../arches:/web_root/arches
+        - ../../advocate-proj:/web_root/advocate_proj
+      env_file:
+        - ./docker/env_file.env
+      ports:
+        - 8028:8021
+      depends_on:
+          - advocate-proj-645a3
+      stdin_open: true
+      tty: true
+
+networks:
+  default:
+    external: true
+    name: advocate-proj-645a3-network
+
+volumes:
+    arches-log-645a3:
+    arches-static-645a3:
