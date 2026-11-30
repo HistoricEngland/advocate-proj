@@ -13,7 +13,7 @@ try:
 except ImportError:
     pass
 
-APP_NAME = 'advocate_proj'
+APP_NAME = 'Advocate'
 APP_VERSION = semantic_version.Version(major=0, minor=0, patch=0)
 APP_ROOT = os.path.dirname(os.path.abspath(inspect.getfile(inspect.currentframe())))
 
@@ -382,7 +382,7 @@ OAUTH_DEVICE_CLIENT_ID = ''  # a public "Device Code" application, for browser s
 
 APP_TITLE = 'Advocate'
 COPYRIGHT_TEXT = 'All Rights Reserved.'
-COPYRIGHT_YEAR = '2019'
+COPYRIGHT_YEAR = '2026'
 
 ENABLE_CAPTCHA = False
 # RECAPTCHA_PUBLIC_KEY = ''
