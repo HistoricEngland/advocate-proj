@@ -42,6 +42,13 @@ For development purposes, either use the instructions for developing an Arches p
      act up
      ```
 
-  6. Once setup and webpack builds are complete, open a browser and navigate to `http://localhost:8002` or use `act view` in a terminal to open the project in your default browser.
+  6. Load the arches-lingo package in a shell:
+
+     ```bash
+     act shell
+     python manage.py packages -o load_package -a arches_lingo --yes -db
+     ```
+      
+  7. Once setup and webpack builds are complete, open a browser and navigate to `http://localhost:8002` or use `act view` in a terminal to open the project in your default browser.
 
   For more details, see the [arches-containers documentation](../arches-containers/readme.md).
